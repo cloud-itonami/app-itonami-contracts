@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-contracts-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiContracts",
+  "ontologySha256": "9131389301fbdd60eac17112267bc9a25a57acb0041277da7ef4406ed312bbaa",
+  "ontologyMetadataSha256": "241cc5fe71e31023ecb57448b5e5f8c4fcc7d3bf50bf1faa9f46c7c77c58acea",
+  "sdkTreeSha256": "fa632f2121aadb4fd7476f6c35a39e31570ae2ece20cc35eea02846ef14d283e",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "89cc1f34ea6b5a96bcbeeb1c8922357e3a3efddb9447ed463fe94b42f34f332b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e6a9cf1e3501d831c5d2d51ecadd12213779e9048f3fe38174464b0294ed95ba"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7a57c0442c08416186549de877230d30b15bf5aaa57c4f4360a799dce9e91705"
+    },
+    {
+      "path": "sdk/ontology/actions/executeContract.ts",
+      "sha256": "1543e467346d3930e204c3ac0e7df8ec89a24cdacfab2b6fb9637426244c40d6"
+    },
+    {
+      "path": "sdk/ontology/actions/extractContractClause.ts",
+      "sha256": "899e369e16ba560655c958c728e05b1ec3f8f64c5d6ecb2e66cf6510382bfe01"
+    },
+    {
+      "path": "sdk/ontology/actions/ratifySocialContract.ts",
+      "sha256": "352dd1c9bde78ce0d64f87a0973d85aeb93f3d688a08d5108ee3850a9c831fb5"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOrganization.ts",
+      "sha256": "dd36fe6a53cf9d5081ec7be921298f476ee012907b1dfb8866348ef970302a78"
+    },
+    {
+      "path": "sdk/ontology/actions/validateContractArtifact.ts",
+      "sha256": "dccaaee5794ac0218f67ca9dba6e326b6dd1e9f3976daa4bbec343f5bc7ebbcf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "97cc765dea64bebd6d070bcb4c962d0e6b2ab1faa27d9fcc9cc0fc2ca90b3da8"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cd58d7b0697b639f3cc5802eadbb525a0ea15d9d3982305b15faeb4e5154b388"
+    },
+    {
+      "path": "sdk/ontology/objects/Contract.ts",
+      "sha256": "d47ff7c20abe41f03956980564154a1466645704d7e824fc9b2e45d4806658c6"
+    },
+    {
+      "path": "sdk/ontology/objects/ContractClause.ts",
+      "sha256": "00bebdaa3a9f6f0bf80d859b1940dadc75130cf719f4b423f6b31ac201e726fc"
+    },
+    {
+      "path": "sdk/ontology/objects/ContractValidation.ts",
+      "sha256": "74b36787ba73e254cd6032b0dca0c537685dbe2f7ca777d1ea4abe04e94dc42e"
+    },
+    {
+      "path": "sdk/ontology/objects/Organization.ts",
+      "sha256": "e575bd8414c925b07675187816a1a2f35b5c79c7e6a9b498144cd4f9ca3bda96"
+    },
+    {
+      "path": "sdk/ontology/objects/Person.ts",
+      "sha256": "9552a8372f79ba4357bd27bc7c2a9971ec9708d613d55a833b274197e238aec6"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialContract.ts",
+      "sha256": "affdf9806d0adcc0e23d0a4c2f8e35fe308e99e2c1108052ac720fd212eacc9b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
