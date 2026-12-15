@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-contracts
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.contractregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-contracts")
+  (:iri-base "https://itonami.cloud/ns/contract-registry#")
+
+  (class :contract-registry/Organization
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/legalName :contract-registry/organizationType :contract-registry/countryCode :contract-registry/registrationDate :contract-registry/isActive])
+    (:invariant "Every Contract must have at least one linked Organization and one linked Person with a defined roleInContract.")
+    (:meaning "Defines the legal role a person or organization holds within a contract (signatory, witness, guarantor, agent)."))
+
+  (class :contract-registry/Person
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/givenName :contract-registry/familyName :contract-registry/roleInContract :contract-registry/isPublicRecord])
+    (:invariant "A SocialContract must be linked to at least one Organization acting as the ratifying body.")
+    (:meaning "Represents the issuing or ratifying body of a social contract document such as a constitution or treaty."))
+
+  (class :contract-registry/Contract
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/contractTitle :contract-registry/contractType :contract-registry/executionDate :contract-registry/expiryDate :contract-registry/isEnforceable :contract-registry/jurisdictionCode])
+    (:invariant "A Contract with isEnforceable=true must have a non-null executionDate and an expiryDate that is either null or in the future.")
+    (:meaning "Tracks the lifecycle state of a contract from draft through execution to expiry or termination."))
+
+  (class :contract-registry/SocialContract
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/documentTitle :contract-registry/documentType :contract-registry/ratificationDate :contract-registry/isInForce :contract-registry/issuingBody])
+    (:invariant "A ContractClause's isMandatory flag must be explicitly set at extraction time and cannot be null.")
+    (:meaning "Distinguishes whether a contract clause is mandatory (binding) or optional (permissive) within the contract structure."))
+
+  (class :contract-registry/ContractClause
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/clauseNumber :contract-registry/clauseText :contract-registry/clauseCategory :contract-registry/isMandatory])
+    (:invariant "A ContractValidation with isValid=false must have errorCount greater than zero.")
+    (:meaning "Encapsulates the result of Kotoba corpus validation on a contract artifact, including error and warning counts."))
+
+  (class :contract-registry/ContractValidation
+    (:extends [:kotoba/Resource])
+    (:implements [:contract-registry/DomainGovernedArtifact])
+    (:primary-key :contract-registry/entityId)
+    (:required [:contract-registry/entityId :contract-registry/validationTimestamp :contract-registry/isValid :contract-registry/errorCount :contract-registry/warningCount :contract-registry/validatorVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A validation record produced by the Kotoba corpus validator for a contract artifact."))
+
+  (relation :contract-registry/contractPartiesOrganization
+    (:from :contract-registry/Contract)
+    (:to :contract-registry/Organization)
+    (:foreign-key :contract-registry/entityId))
+
+  (relation :contract-registry/contractPartiesPerson
+    (:from :contract-registry/Contract)
+    (:to :contract-registry/Person)
+    (:foreign-key :contract-registry/entityId))
+
+  (relation :contract-registry/contractContainsClause
+    (:from :contract-registry/Contract)
+    (:to :contract-registry/ContractClause)
+    (:foreign-key :contract-registry/entityId))
+
+  (relation :contract-registry/socialContractRatifiedByOrganization
+    (:from :contract-registry/SocialContract)
+    (:to :contract-registry/Organization)
+    (:foreign-key :contract-registry/entityId))
+
+  (relation :contract-registry/contractHasValidation
+    (:from :contract-registry/Contract)
+    (:to :contract-registry/ContractValidation)
+    (:foreign-key :contract-registry/entityId))
+
+  (action :contract-registry/register-organization
+    (:target :contract-registry/Organization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an organization record in the contract registry with legal entity details."))
+
+  (action :contract-registry/execute-contract
+    (:target :contract-registry/Contract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the execution of a contract by linking participating organizations and persons and setting the execution date."))
+
+  (action :contract-registry/validate-contract-artifact
+    (:target :contract-registry/ContractValidation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run the Kotoba corpus validator against a contract and produce a validation record."))
+
+  (action :contract-registry/ratify-social-contract
+    (:target :contract-registry/SocialContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record formal ratification of a social contract document by linking the ratifying organization."))
+
+  (action :contract-registry/extract-contract-clause
+    (:target :contract-registry/ContractClause)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extract an individual clause from a contract document and link it to the parent contract."))
+
+)
