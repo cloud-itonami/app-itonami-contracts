@@ -17,24 +17,31 @@ import type {
 
 export namespace ContractValidation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isValid'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'validationTimestamp'
-    | 'validatorVersion'
-    | 'warningCount';
+    | 'validationStatus'
+    | 'validationTimestamp';
 
   export interface Links {
     readonly validatedContract: $SingleLinkAccessor<Contract>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +63,6 @@ export namespace ContractValidation {
     /**
      *   property status: active
      *
-     *   display name: 'ErrorCount'
-     */
-    readonly errorCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,9 +75,21 @@ export namespace ContractValidation {
     /**
      *   property status: active
      *
-     *   display name: 'IsValid'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isValid: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,21 +105,15 @@ export namespace ContractValidation {
     /**
      *   property status: active
      *
+     *   display name: 'ValidationStatus'
+     */
+    readonly validationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ValidationTimestamp'
      */
     readonly validationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidatorVersion'
-     */
-    readonly validatorVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WarningCount'
-     */
-    readonly warningCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +144,7 @@ export interface ContractValidation extends $ObjectTypeDefinition {
     strictProps: ContractValidation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContractValidation';
-    description: 'A validation record produced by the Kotoba corpus validator for a contract artifact.';
+    description: 'A validation record capturing the outcome of a Kotoba S-form validation run against a contract artifact.';
     displayName: 'Contract Validation';
     icon: {
       type: 'blueprint';
@@ -146,10 +153,10 @@ export interface ContractValidation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       validatedContract: $ObjectMetadata.Link<Contract, false>;
@@ -158,6 +165,12 @@ export interface ContractValidation extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +192,6 @@ export interface ContractValidation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ErrorCount'
-       */
-      errorCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,9 +204,21 @@ export interface ContractValidation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsValid'
+       *   display name: 'IsEgressPermitted'
        */
-      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,21 +234,15 @@ export interface ContractValidation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ValidationStatus'
+       */
+      validationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ValidationTimestamp'
        */
       validationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidatorVersion'
-       */
-      validatorVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WarningCount'
-       */
-      warningCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ContractValidation';
     status: 'ACTIVE';

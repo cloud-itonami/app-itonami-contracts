@@ -14,6 +14,8 @@ export {
   Contract,
   ContractClause,
   ContractValidation,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   Organization,
   Person,
   SocialContract,

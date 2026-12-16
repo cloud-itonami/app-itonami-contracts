@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    clauseCount: {
+      displayName: 'ClauseCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     contractTitle: {
       displayName: 'ContractTitle';
       multiplicity: false;
@@ -29,6 +41,12 @@ export namespace executeContract {
       nullable: false;
       type: 'timestamp';
     };
+    effectiveDate: {
+      displayName: 'EffectiveDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
@@ -41,23 +59,11 @@ export namespace executeContract {
       nullable: false;
       type: 'string';
     };
-    executionDate: {
-      displayName: 'ExecutionDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,17 +71,23 @@ export namespace executeContract {
       nullable: false;
       type: 'string';
     };
-    isEnforceable: {
-      displayName: 'IsEnforceable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    totalValue: {
+      displayName: 'TotalValue';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace executeContract {
   };
 
   /**
-   * Record the execution of a contract by linking participating organizations and persons and setting the execution date.
+   * Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly clauseCount?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly contractTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly contractType: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly effectiveDate: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly executionDate: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly expiryDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnforceable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly jurisdictionCode?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalValue?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace executeContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record the execution of a contract by linking participating organizations and persons and setting the execution date.
+     * Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeContract.Params,
@@ -140,30 +156,32 @@ export namespace executeContract {
 }
 
 /**
- * Record the execution of a contract by linking participating organizations and persons and setting the execution date.
+ * Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [clauseCount]
  * @param {ActionParam.PrimitiveType<"string">} contractTitle
  * @param {ActionParam.PrimitiveType<"string">} contractType
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} effectiveDate
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} executionDate
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [expiryDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnforceable]
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionCode]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [totalValue]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface executeContract extends ActionDefinition<executeContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeContract';
-    description: 'Record the execution of a contract by linking participating organizations and persons and setting the execution date.';
+    description: 'Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest.';
     displayName: 'Execute Contract';
     modifiedEntities: {
       Contract: {

@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace extractContractClause {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    clauseCategory: {
-      displayName: 'ClauseCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     clauseNumber: {
       displayName: 'ClauseNumber';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     clauseText: {
       displayName: 'ClauseText';
@@ -62,8 +62,20 @@ export namespace extractContractClause {
     isMandatory: {
       displayName: 'IsMandatory';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +92,12 @@ export namespace extractContractClause {
   };
 
   /**
-   * Extract an individual clause from a contract document and link it to the parent contract.
+   * Extracts an individual clause from a parent contract and links it to the contract ontology.
    */
   export interface Params {
-    readonly clauseCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly clauseNumber: ActionParam.PrimitiveType<'string'>;
+    readonly clauseNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly clauseText: ActionParam.PrimitiveType<'string'>;
 
@@ -99,7 +111,11 @@ export namespace extractContractClause {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMandatory?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isMandatory: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace extractContractClause {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Extract an individual clause from a contract document and link it to the parent contract.
+     * Extracts an individual clause from a parent contract and links it to the contract ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractContractClause.Params,
@@ -124,28 +140,30 @@ export namespace extractContractClause {
 }
 
 /**
- * Extract an individual clause from a contract document and link it to the parent contract.
+ * Extracts an individual clause from a parent contract and links it to the contract ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} clauseCategory
- * @param {ActionParam.PrimitiveType<"string">} clauseNumber
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} clauseNumber
  * @param {ActionParam.PrimitiveType<"string">} clauseText
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMandatory]
+ * @param {ActionParam.PrimitiveType<"boolean">} isMandatory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface extractContractClause extends ActionDefinition<extractContractClause.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractContractClause';
-    description: 'Extract an individual clause from a contract document and link it to the parent contract.';
+    description: 'Extracts an individual clause from a parent contract and links it to the contract ontology.';
     displayName: 'Extract Contract Clause';
     modifiedEntities: {
       ContractClause: {

@@ -17,16 +17,18 @@ import type {
 
 export namespace SocialContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contractTitle'
     | 'createdAt'
-    | 'documentTitle'
-    | 'documentType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInForce'
-    | 'issuingBody'
+    | 'isRatified'
+    | 'ontologyVerificationState'
     | 'ratificationDate'
+    | 'repositoryAnchorId'
+    | 'signatoryCount'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,21 +40,21 @@ export namespace SocialContract {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractTitle'
+     */
+    readonly contractTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocumentTitle'
-     */
-    readonly documentTitle: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DocumentType'
-     */
-    readonly documentType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace SocialContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsInForce'
+     *   display name: 'IsRatified'
      */
-    readonly isInForce: $PropType['boolean'] | undefined;
+    readonly isRatified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuingBody'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuingBody: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RatificationDate'
      */
     readonly ratificationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatoryCount'
+     */
+    readonly signatoryCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface SocialContract extends $ObjectTypeDefinition {
     strictProps: SocialContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialContract';
-    description: 'A foundational social agreement such as a constitution, international charter, or societal norm.';
+    description: 'A foundational social agreement such as a constitution, international treaty, or societal norm.';
     displayName: 'Social Contract';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface SocialContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ratifyingOrganizations: $ObjectMetadata.Link<Organization, true>;
@@ -161,21 +175,21 @@ export interface SocialContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractTitle'
+       */
+      contractTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocumentTitle'
-       */
-      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DocumentType'
-       */
-      documentType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface SocialContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInForce'
+       *   display name: 'IsRatified'
        */
-      isInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRatified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuingBody'
+       *   display name: 'OntologyVerificationState'
        */
-      issuingBody: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RatificationDate'
        */
       ratificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatoryCount'
+       */
+      signatoryCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

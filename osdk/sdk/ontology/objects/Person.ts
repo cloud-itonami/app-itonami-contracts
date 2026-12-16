@@ -17,14 +17,16 @@ import type {
 
 export namespace Person {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'familyName'
-    | 'givenName'
     | 'governanceStatus'
     | 'isPublicRecord'
+    | 'ontologyVerificationState'
+    | 'personName'
+    | 'repositoryAnchorId'
     | 'roleInContract'
     | 'updatedAt'
     | 'validationDigest';
@@ -34,6 +36,12 @@ export namespace Person {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,18 +69,6 @@ export namespace Person {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyName'
-     */
-    readonly familyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GivenName'
-     */
-    readonly givenName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -82,6 +78,24 @@ export namespace Person {
      *   display name: 'IsPublicRecord'
      */
     readonly isPublicRecord: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PersonName'
+     */
+    readonly personName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface Person extends $ObjectTypeDefinition {
     strictProps: Person.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Person';
-    description: 'A natural person referenced in public contract data, with privacy protections applied.';
+    description: 'A natural person represented using only publicly available data, with privacy protections enforced.';
     displayName: 'Person';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface Person extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       relatedContracts: $ObjectMetadata.Link<Contract, false>;
@@ -151,6 +165,12 @@ export interface Person extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,18 +198,6 @@ export interface Person extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyName'
-       */
-      familyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GivenName'
-       */
-      givenName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,6 +207,24 @@ export interface Person extends $ObjectTypeDefinition {
        *   display name: 'IsPublicRecord'
        */
       isPublicRecord: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PersonName'
+       */
+      personName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

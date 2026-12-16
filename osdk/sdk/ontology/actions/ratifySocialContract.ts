@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ratifySocialContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractTitle: {
+      displayName: 'ContractTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    documentTitle: {
-      displayName: 'DocumentTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    documentType: {
-      displayName: 'DocumentType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,14 +53,14 @@ export namespace ratifySocialContract {
       nullable: false;
       type: 'string';
     };
-    isInForce: {
-      displayName: 'IsInForce';
+    isRatified: {
+      displayName: 'IsRatified';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    issuingBody: {
-      displayName: 'IssuingBody';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -70,6 +70,18 @@ export namespace ratifySocialContract {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    signatoryCount: {
+      displayName: 'SignatoryCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +98,14 @@ export namespace ratifySocialContract {
   };
 
   /**
-   * Record formal ratification of a social contract document by linking the ratifying organization.
+   * Marks a social contract as formally ratified and records the ratification timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractTitle: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
-
-    readonly documentType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +115,15 @@ export namespace ratifySocialContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isInForce?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRatified: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly issuingBody?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly ratificationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly signatoryCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace ratifySocialContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record formal ratification of a social contract document by linking the ratifying organization.
+     * Marks a social contract as formally ratified and records the ratification timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ratifySocialContract.Params,
@@ -132,29 +148,31 @@ export namespace ratifySocialContract {
 }
 
 /**
- * Record formal ratification of a social contract document by linking the ratifying organization.
+ * Marks a social contract as formally ratified and records the ratification timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} contractTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} documentTitle
- * @param {ActionParam.PrimitiveType<"string">} documentType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isInForce]
- * @param {ActionParam.PrimitiveType<"string">} [issuingBody]
+ * @param {ActionParam.PrimitiveType<"boolean">} isRatified
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} ratificationDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [signatoryCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ratifySocialContract extends ActionDefinition<ratifySocialContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ratifySocialContract';
-    description: 'Record formal ratification of a social contract document by linking the ratifying organization.';
+    description: 'Marks a social contract as formally ratified and records the ratification timestamp.';
     displayName: 'Ratify Social Contract';
     modifiedEntities: {
       SocialContract: {
