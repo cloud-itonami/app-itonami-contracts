@@ -17,7 +17,7 @@ import type {
 
 export namespace ContractClause {
   export type PropertyKeys =
-    | 'clauseCategory'
+    | 'canonicalTargetId'
     | 'clauseNumber'
     | 'clauseText'
     | 'createdAt'
@@ -26,6 +26,8 @@ export namespace ContractClause {
     | 'executionMode'
     | 'governanceStatus'
     | 'isMandatory'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,15 +39,15 @@ export namespace ContractClause {
     /**
      *   property status: active
      *
-     *   display name: 'ClauseCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clauseCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ClauseNumber'
      */
-    readonly clauseNumber: $PropType['string'] | undefined;
+    readonly clauseNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -91,6 +93,18 @@ export namespace ContractClause {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -130,7 +144,7 @@ export interface ContractClause extends $ObjectTypeDefinition {
     strictProps: ContractClause.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContractClause';
-    description: 'An individual clause or provision within a contract document.';
+    description: 'An individual clause extracted from a contract artifact, carrying its own validation state.';
     displayName: 'Contract Clause';
     icon: {
       type: 'blueprint';
@@ -139,10 +153,10 @@ export interface ContractClause extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       parentContract: $ObjectMetadata.Link<Contract, false>;
@@ -154,15 +168,15 @@ export interface ContractClause extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClauseCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      clauseCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ClauseNumber'
        */
-      clauseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      clauseNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,6 +219,18 @@ export interface ContractClause extends $ObjectTypeDefinition {
        *   display name: 'IsMandatory'
        */
       isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

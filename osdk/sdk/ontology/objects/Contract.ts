@@ -1,10 +1,12 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ContractClause } from './ContractClause.js';
 import type { Organization } from './Organization.js';
 import type { Person } from './Person.js';
-import type { ContractClause } from './ContractClause.js';
 import type { ContractValidation } from './ContractValidation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,28 +22,44 @@ import type {
 
 export namespace Contract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'clauseCount'
     | 'contractTitle'
     | 'contractType'
     | 'createdAt'
+    | 'effectiveDate'
     | 'egressPermitted'
     | 'entityId'
-    | 'executionDate'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'isEnforceable'
-    | 'jurisdictionCode'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalValue'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly clauses: ContractClause.ObjectSet;
-    readonly participatingOrganizations: Organization.ObjectSet;
-    readonly participatingPersons: Person.ObjectSet;
+    readonly involvedOrganizations: Organization.ObjectSet;
+    readonly involvedPersons: Person.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly validationRecords: ContractValidation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClauseCount'
+     */
+    readonly clauseCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -63,6 +81,12 @@ export namespace Contract {
     /**
      *   property status: active
      *
+     *   display name: 'EffectiveDate'
+     */
+    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -75,21 +99,9 @@ export namespace Contract {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionDate'
-     */
-    readonly executionDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -99,15 +111,21 @@ export namespace Contract {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforceable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isEnforceable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalValue'
+     */
+    readonly totalValue: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -150,7 +168,7 @@ export interface Contract extends $ObjectTypeDefinition {
     strictProps: Contract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Contract';
-    description: 'A commercial or governmental contract document linking parties and terms.';
+    description: 'A commercial, employment, or government procurement contract represented as a governed JSON-LD artifact.';
     displayName: 'Contract';
     icon: {
       type: 'blueprint';
@@ -159,21 +177,35 @@ export interface Contract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       clauses: $ObjectMetadata.Link<ContractClause, true>;
-      participatingOrganizations: $ObjectMetadata.Link<Organization, true>;
-      participatingPersons: $ObjectMetadata.Link<Person, true>;
+      involvedOrganizations: $ObjectMetadata.Link<Organization, true>;
+      involvedPersons: $ObjectMetadata.Link<Person, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       validationRecords: $ObjectMetadata.Link<ContractValidation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClauseCount'
+       */
+      clauseCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +227,12 @@ export interface Contract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EffectiveDate'
+       */
+      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -207,21 +245,9 @@ export interface Contract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionDate'
-       */
-      executionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,15 +257,21 @@ export interface Contract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforceable'
+       *   display name: 'OntologyVerificationState'
        */
-      isEnforceable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalValue'
+       */
+      totalValue: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

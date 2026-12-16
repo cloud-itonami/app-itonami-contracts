@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateContractArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,12 +35,6 @@ export namespace validateContractArtifact {
       nullable: false;
       type: 'string';
     };
-    errorCount: {
-      displayName: 'ErrorCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,11 +47,23 @@ export namespace validateContractArtifact {
       nullable: false;
       type: 'string';
     };
-    isValid: {
-      displayName: 'IsValid';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -65,59 +77,55 @@ export namespace validateContractArtifact {
       nullable: false;
       type: 'string';
     };
+    validationStatus: {
+      displayName: 'ValidationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     validationTimestamp: {
       displayName: 'ValidationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    validatorVersion: {
-      displayName: 'ValidatorVersion';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    warningCount: {
-      displayName: 'WarningCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Run the Kotoba corpus validator against a contract and produce a validation record.
+   * Runs a Kotoba S-form validation against a contract artifact and produces a validation record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly errorCount: ActionParam.PrimitiveType<'integer'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isValid: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEgressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
+    readonly validationStatus: ActionParam.PrimitiveType<'string'>;
+
     readonly validationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly validatorVersion?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly warningCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run the Kotoba corpus validator against a contract and produce a validation record.
+     * Runs a Kotoba S-form validation against a contract artifact and produces a validation record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateContractArtifact.Params,
@@ -132,29 +140,30 @@ export namespace validateContractArtifact {
 }
 
 /**
- * Run the Kotoba corpus validator against a contract and produce a validation record.
+ * Runs a Kotoba S-form validation against a contract artifact and produces a validation record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"integer">} errorCount
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isValid
+ * @param {ActionParam.PrimitiveType<"boolean">} isEgressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} validationStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} validationTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [validatorVersion]
- * @param {ActionParam.PrimitiveType<"integer">} [warningCount]
  */
 export interface validateContractArtifact extends ActionDefinition<validateContractArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateContractArtifact';
-    description: 'Run the Kotoba corpus validator against a contract and produce a validation record.';
+    description: 'Runs a Kotoba S-form validation against a contract artifact and produces a validation record.';
     displayName: 'Validate Contract Artifact';
     modifiedEntities: {
       ContractValidation: {

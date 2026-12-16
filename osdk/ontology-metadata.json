@@ -2,7 +2,7 @@
   "actionTypes": {
     "execute-contract": {
       "apiName": "execute-contract",
-      "description": "Record the execution of a contract by linking participating organizations and persons and setting the execution date.",
+      "description": "Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest.",
       "displayName": "Execute Contract",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "clauseCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ClauseCount",
+          "required": false,
+          "typeClasses": []
+        },
         "contractTitle": {
           "dataType": {
             "type": "string"
@@ -38,6 +56,15 @@
           "required": true,
           "typeClasses": []
         },
+        "effectiveDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveDate",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -53,15 +80,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExecutionDate",
           "required": true,
           "typeClasses": []
         },
@@ -91,15 +109,6 @@
               }
             }
           }
-        },
-        "expiryDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiryDate",
-          "required": false,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -136,21 +145,30 @@
             }
           }
         },
-        "isEnforceable": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnforceable",
-          "required": false,
-          "typeClasses": []
-        },
-        "jurisdictionCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JurisdictionCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalValue": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalValue",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "extract-contract-clause": {
       "apiName": "extract-contract-clause",
-      "description": "Extract an individual clause from a contract document and link it to the parent contract.",
+      "description": "Extracts an individual clause from a parent contract and links it to the contract ontology.",
       "displayName": "Extract Contract Clause",
       "operations": [
         {
@@ -187,18 +205,18 @@
         }
       ],
       "parameters": {
-        "clauseCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ClauseCategory",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "clauseNumber": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
           "displayName": "ClauseNumber",
@@ -309,6 +327,24 @@
           },
           "description": "",
           "displayName": "IsMandatory",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "ratify-social-contract": {
       "apiName": "ratify-social-contract",
-      "description": "Record formal ratification of a social contract document by linking the ratifying organization.",
+      "description": "Marks a social contract as formally ratified and records the ratification timestamp.",
       "displayName": "Ratify Social Contract",
       "operations": [
         {
@@ -345,30 +381,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractTitle",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentType",
           "required": true,
           "typeClasses": []
         },
@@ -452,21 +488,21 @@
             }
           }
         },
-        "isInForce": {
+        "isRatified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsInForce",
-          "required": false,
+          "displayName": "IsRatified",
+          "required": true,
           "typeClasses": []
         },
-        "issuingBody": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssuingBody",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -477,6 +513,24 @@
           "description": "",
           "displayName": "RatificationDate",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatoryCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SignatoryCount",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +557,7 @@
     },
     "register-organization": {
       "apiName": "register-organization",
-      "description": "Create or update an organization record in the contract registry with legal entity details.",
+      "description": "Registers a new organization entity into the ontology with identity verification status.",
       "displayName": "Register Organization",
       "operations": [
         {
@@ -512,13 +566,13 @@
         }
       ],
       "parameters": {
-        "countryCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CountryCode",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -610,21 +664,30 @@
             }
           }
         },
-        "isActive": {
+        "isVerified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsVerified",
           "required": false,
           "typeClasses": []
         },
-        "legalName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LegalName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "organizationName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganizationName",
           "required": true,
           "typeClasses": []
         },
@@ -643,6 +706,15 @@
           },
           "description": "",
           "displayName": "RegistrationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -670,7 +742,7 @@
     },
     "validate-contract-artifact": {
       "apiName": "validate-contract-artifact",
-      "description": "Run the Kotoba corpus validator against a contract and produce a validation record.",
+      "description": "Runs a Kotoba S-form validation against a contract artifact and produces a validation record.",
       "displayName": "Validate Contract Artifact",
       "operations": [
         {
@@ -679,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -703,15 +784,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "errorCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ErrorCount",
           "required": true,
           "typeClasses": []
         },
@@ -777,13 +849,31 @@
             }
           }
         },
-        "isValid": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsValid",
+          "displayName": "IsEgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -804,6 +894,15 @@
           "required": true,
           "typeClasses": []
         },
+        "validationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationStatus",
+          "required": true,
+          "typeClasses": []
+        },
         "validationTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -811,24 +910,6 @@
           "description": "",
           "displayName": "ValidationTimestamp",
           "required": true,
-          "typeClasses": []
-        },
-        "validatorVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidatorVersion",
-          "required": false,
-          "typeClasses": []
-        },
-        "warningCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WarningCount",
-          "required": false,
           "typeClasses": []
         }
       },
@@ -838,117 +919,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-contracts under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Contract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,35 +1030,53 @@
       },
       "linkTypes": [
         {
-          "apiName": "participatingOrganizations",
+          "apiName": "clauses",
           "cardinality": "MANY",
-          "displayName": "participatingOrganizations",
-          "linkTypeRid": "ri.Contract.contract-parties-organization.Organization",
+          "displayName": "clauses",
+          "linkTypeRid": "ri.Contract.contract-has-clause.ContractClause",
+          "objectTypeApiName": "ContractClause",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "involvedOrganizations",
+          "cardinality": "MANY",
+          "displayName": "involvedOrganizations",
+          "linkTypeRid": "ri.Contract.contract-involves-organization.Organization",
           "objectTypeApiName": "Organization",
           "status": "ACTIVE"
         },
         {
-          "apiName": "participatingPersons",
+          "apiName": "involvedPersons",
           "cardinality": "MANY",
-          "displayName": "participatingPersons",
-          "linkTypeRid": "ri.Contract.contract-parties-person.Person",
+          "displayName": "involvedPersons",
+          "linkTypeRid": "ri.Contract.contract-involves-person.Person",
           "objectTypeApiName": "Person",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "clauses",
-          "cardinality": "MANY",
-          "displayName": "clauses",
-          "linkTypeRid": "ri.Contract.contract-contains-clause.ContractClause",
-          "objectTypeApiName": "ContractClause",
           "status": "ACTIVE"
         },
         {
           "apiName": "validationRecords",
           "cardinality": "MANY",
           "displayName": "validationRecords",
-          "linkTypeRid": "ri.Contract.contract-has-validation.ContractValidation",
+          "linkTypeRid": "ri.Contract.contract-validated-by.ContractValidation",
           "objectTypeApiName": "ContractValidation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-contracts-to-repository-anchor.Contract",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-contracts-to-canonical-parent.Contract",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -993,7 +1084,7 @@
         "aliases": [],
         "apiName": "Contract",
         "datasources": [],
-        "description": "A commercial or governmental contract document linking parties and terms.",
+        "description": "A commercial, employment, or government procurement contract represented as a governed JSON-LD artifact.",
         "displayName": "Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1003,6 +1094,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Contract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "clauseCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ClauseCount",
+            "rid": "ri.Contract.clauseCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractTitle": {
             "dataType": {
               "type": "string"
@@ -1039,6 +1154,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "effectiveDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveDate",
+            "rid": "ri.Contract.effectiveDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
@@ -1063,36 +1190,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExecutionDate",
-            "rid": "ri.Contract.executionDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.Contract.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "expiryDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiryDate",
-            "rid": "ri.Contract.expiryDate",
             "status": {
               "type": "active"
             },
@@ -1111,24 +1214,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforceable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsEnforceable",
-            "rid": "ri.Contract.isEnforceable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Contract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.Contract.jurisdictionCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Contract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalValue": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TotalValue",
+            "rid": "ri.Contract.totalValue",
             "status": {
               "type": "active"
             },
@@ -1169,7 +1284,7 @@
     "ContractClause": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1182,7 +1297,7 @@
           "cardinality": "ONE",
           "displayName": "parentContract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Contract.contract-contains-clause.ContractClause",
+          "linkTypeRid": "ri.Contract.contract-has-clause.ContractClause",
           "objectTypeApiName": "Contract",
           "status": "ACTIVE"
         }
@@ -1191,7 +1306,7 @@
         "aliases": [],
         "apiName": "ContractClause",
         "datasources": [],
-        "description": "An individual clause or provision within a contract document.",
+        "description": "An individual clause extracted from a contract artifact, carrying its own validation state.",
         "displayName": "Contract Clause",
         "icon": {
           "color": "#2D72D2",
@@ -1201,12 +1316,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "clauseCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClauseCategory",
-            "rid": "ri.ContractClause.clauseCategory",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContractClause.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1215,7 +1330,7 @@
           },
           "clauseNumber": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
             "displayName": "ClauseNumber",
             "rid": "ri.ContractClause.clauseNumber",
@@ -1309,6 +1424,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContractClause.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContractClause.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1343,7 +1482,7 @@
     "ContractValidation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1356,7 +1495,7 @@
           "cardinality": "ONE",
           "displayName": "validatedContract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Contract.contract-has-validation.ContractValidation",
+          "linkTypeRid": "ri.Contract.contract-validated-by.ContractValidation",
           "objectTypeApiName": "Contract",
           "status": "ACTIVE"
         }
@@ -1365,7 +1504,7 @@
         "aliases": [],
         "apiName": "ContractValidation",
         "datasources": [],
-        "description": "A validation record produced by the Kotoba corpus validator for a contract artifact.",
+        "description": "A validation record capturing the outcome of a Kotoba S-form validation run against a contract artifact.",
         "displayName": "Contract Validation",
         "icon": {
           "color": "#2D72D2",
@@ -1375,6 +1514,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContractValidation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1411,18 +1562,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "errorCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ErrorCount",
-            "rid": "ri.ContractValidation.errorCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1447,12 +1586,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isValid": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsValid",
-            "rid": "ri.ContractValidation.isValid",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.ContractValidation.isEgressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContractValidation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContractValidation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1483,36 +1646,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "validationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationStatus",
+            "rid": "ri.ContractValidation.validationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "validationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "ValidationTimestamp",
             "rid": "ri.ContractValidation.validationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validatorVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidatorVersion",
-            "rid": "ri.ContractValidation.validatorVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "warningCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WarningCount",
-            "rid": "ri.ContractValidation.warningCount",
             "status": {
               "type": "active"
             },
@@ -1529,7 +1680,7 @@
     "Organization": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1542,7 +1693,7 @@
           "cardinality": "ONE",
           "displayName": "relatedContracts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Contract.contract-parties-organization.Organization",
+          "linkTypeRid": "ri.Contract.contract-involves-organization.Organization",
           "objectTypeApiName": "Contract",
           "status": "ACTIVE"
         },
@@ -1560,7 +1711,7 @@
         "aliases": [],
         "apiName": "Organization",
         "datasources": [],
-        "description": "A legal entity such as a corporation, government body, or nonprofit that participates in contractual relationships.",
+        "description": "A registered entity such as a corporation, government body, or non-profit organization.",
         "displayName": "Organization",
         "icon": {
           "color": "#2D72D2",
@@ -1570,12 +1721,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "countryCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CountryCode",
-            "rid": "ri.Organization.countryCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Organization.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1642,24 +1793,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.Organization.isActive",
+            "displayName": "IsVerified",
+            "rid": "ri.Organization.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "legalName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LegalName",
-            "rid": "ri.Organization.legalName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Organization.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organizationName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganizationName",
+            "rid": "ri.Organization.organizationName",
             "status": {
               "type": "active"
             },
@@ -1684,6 +1847,18 @@
             },
             "displayName": "RegistrationDate",
             "rid": "ri.Organization.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Organization.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1724,7 +1899,7 @@
     "Person": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1737,7 +1912,7 @@
           "cardinality": "ONE",
           "displayName": "relatedContracts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Contract.contract-parties-person.Person",
+          "linkTypeRid": "ri.Contract.contract-involves-person.Person",
           "objectTypeApiName": "Contract",
           "status": "ACTIVE"
         }
@@ -1746,7 +1921,7 @@
         "aliases": [],
         "apiName": "Person",
         "datasources": [],
-        "description": "A natural person referenced in public contract data, with privacy protections applied.",
+        "description": "A natural person represented using only publicly available data, with privacy protections enforced.",
         "displayName": "Person",
         "icon": {
           "color": "#2D72D2",
@@ -1756,6 +1931,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Person.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1804,30 +1991,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "familyName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FamilyName",
-            "rid": "ri.Person.familyName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "givenName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GivenName",
-            "rid": "ri.Person.givenName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1846,6 +2009,42 @@
             },
             "displayName": "IsPublicRecord",
             "rid": "ri.Person.isPublicRecord",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Person.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonName",
+            "rid": "ri.Person.personName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Person.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1898,7 +2097,7 @@
     "SocialContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1919,7 +2118,7 @@
         "aliases": [],
         "apiName": "SocialContract",
         "datasources": [],
-        "description": "A foundational social agreement such as a constitution, international charter, or societal norm.",
+        "description": "A foundational social agreement such as a constitution, international treaty, or societal norm.",
         "displayName": "Social Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1929,36 +2128,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContractTitle",
+            "rid": "ri.SocialContract.contractTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SocialContract.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "documentTitle": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentTitle",
-            "rid": "ri.SocialContract.documentTitle",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "documentType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentType",
-            "rid": "ri.SocialContract.documentType",
             "status": {
               "type": "active"
             },
@@ -2013,24 +2212,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isInForce": {
+          "isRatified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsInForce",
-            "rid": "ri.SocialContract.isInForce",
+            "displayName": "IsRatified",
+            "rid": "ri.SocialContract.isRatified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuingBody": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuingBody",
-            "rid": "ri.SocialContract.issuingBody",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialContract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2043,6 +2242,30 @@
             },
             "displayName": "RatificationDate",
             "rid": "ri.SocialContract.ratificationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatoryCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SignatoryCount",
+            "rid": "ri.SocialContract.signatoryCount",
             "status": {
               "type": "active"
             },
@@ -2079,54 +2302,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiContractsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiContractsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-contracts-to-repository-anchor.Contract",
+          "objectTypeApiName": "Contract",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiContractsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiContractsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-contracts-to-canonical-parent.Contract",
+          "objectTypeApiName": "Contract",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiContracts",
-    "description": "Structured ontology for managing worldwide contract information including organizations, persons, commercial contracts, and social contracts as governed JSON-LD artifacts.",
-    "displayName": "Contract Registry Ontology",
+    "description": "A Palantir Foundry ontology for structuring, validating, and governing worldwide contract information as JSON-LD artifacts, covering organizations, persons, commercial contracts, social contracts, and",
+    "displayName": "Itonami Contract Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-contracts-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

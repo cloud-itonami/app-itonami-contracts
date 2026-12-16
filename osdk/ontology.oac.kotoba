@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.contractregistry.ontology
+(ontology cloud.itonami.itonamicontracts.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-contracts")
-  (:iri-base "https://itonami.cloud/ns/contract-registry#")
+  (:iri-base "https://itonami.cloud/ns/itonami-contracts#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :contract-registry/Organization
+  (class :itonami-contracts/Contract
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/legalName :contract-registry/organizationType :contract-registry/countryCode :contract-registry/registrationDate :contract-registry/isActive])
-    (:invariant "Every Contract must have at least one linked Organization and one linked Person with a defined roleInContract.")
-    (:meaning "Defines the legal role a person or organization holds within a contract (signatory, witness, guarantor, agent)."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/contractTitle :itonami-contracts/contractType :itonami-contracts/effectiveDate :itonami-contracts/totalValue :itonami-contracts/clauseCount])
+    (:invariant "Every Contract must have at least one ContractClause linked via contractHasClause; clauseCount must equal the cardinality of the linked clau")
+    (:meaning "governed JSON-LD artifact carrying contract metadata and clause structure"))
 
-  (class :contract-registry/Person
+  (class :itonami-contracts/ContractClause
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/givenName :contract-registry/familyName :contract-registry/roleInContract :contract-registry/isPublicRecord])
-    (:invariant "A SocialContract must be linked to at least one Organization acting as the ratifying body.")
-    (:meaning "Represents the issuing or ratifying body of a social contract document such as a constitution or treaty."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/clauseText :itonami-contracts/clauseNumber :itonami-contracts/isMandatory])
+    (:invariant "executionMode must remain VALIDATE_ONLY until a ContractValidation with validationStatus=PASS and matching validationDigest exists.")
+    (:meaning "enforces that no contract may transition to execution without a passing ContractValidation record"))
 
-  (class :contract-registry/Contract
+  (class :itonami-contracts/Organization
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/contractTitle :contract-registry/contractType :contract-registry/executionDate :contract-registry/expiryDate :contract-registry/isEnforceable :contract-registry/jurisdictionCode])
-    (:invariant "A Contract with isEnforceable=true must have a non-null executionDate and an expiryDate that is either null or in the future.")
-    (:meaning "Tracks the lifecycle state of a contract from draft through execution to expiry or termination."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/organizationName :itonami-contracts/organizationType :itonami-contracts/registrationDate :itonami-contracts/isVerified])
+    (:invariant "egressPermitted must be false by default; it may only be set to true by an explicit validate-contract-artifact action with a passing validat")
+    (:meaning "Green-Cross ADR-2608130100 boundary controlling data export permissions"))
 
-  (class :contract-registry/SocialContract
+  (class :itonami-contracts/Person
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/documentTitle :contract-registry/documentType :contract-registry/ratificationDate :contract-registry/isInForce :contract-registry/issuingBody])
-    (:invariant "A ContractClause's isMandatory flag must be explicitly set at extraction time and cannot be null.")
-    (:meaning "Distinguishes whether a contract clause is mandatory (binding) or optional (permissive) within the contract structure."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/personName :itonami-contracts/roleInContract :itonami-contracts/isPublicRecord])
+    (:invariant "isRatified must be false until ratify-social-contract action sets it true; ratificationDate must be non-null when isRatified is true.")
+    (:meaning "tracks formal ratification of foundational social agreements"))
 
-  (class :contract-registry/ContractClause
+  (class :itonami-contracts/SocialContract
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/clauseNumber :contract-registry/clauseText :contract-registry/clauseCategory :contract-registry/isMandatory])
-    (:invariant "A ContractValidation with isValid=false must have errorCount greater than zero.")
-    (:meaning "Encapsulates the result of Kotoba corpus validation on a contract artifact, including error and warning counts."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/contractTitle :itonami-contracts/ratificationDate :itonami-contracts/isRatified :itonami-contracts/signatoryCount])
+    (:invariant "isPublicRecord must be true for all Person instances; any record with isPublicRecord=false must be quarantined and excluded from the ontolog")
+    (:meaning "ensures Person records only contain publicly available data"))
 
-  (class :contract-registry/ContractValidation
+  (class :itonami-contracts/ContractValidation
     (:extends [:kotoba/Resource])
-    (:implements [:contract-registry/DomainGovernedArtifact])
-    (:primary-key :contract-registry/entityId)
-    (:required [:contract-registry/entityId :contract-registry/validationTimestamp :contract-registry/isValid :contract-registry/errorCount :contract-registry/warningCount :contract-registry/validatorVersion])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-contracts/entityId)
+    (:required [:itonami-contracts/entityId :itonami-contracts/validationStatus :itonami-contracts/validationTimestamp :itonami-contracts/isEgressPermitted])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A validation record produced by the Kotoba corpus validator for a contract artifact."))
+    (:meaning "A validation record capturing the outcome of a Kotoba S-form validation run against a contract artifact."))
 
-  (relation :contract-registry/contractPartiesOrganization
-    (:from :contract-registry/Contract)
-    (:to :contract-registry/Organization)
-    (:foreign-key :contract-registry/entityId))
+  (relation :itonami-contracts/contractHasClause
+    (:from :itonami-contracts/Contract)
+    (:to :itonami-contracts/ContractClause)
+    (:foreign-key :itonami-contracts/entityId))
 
-  (relation :contract-registry/contractPartiesPerson
-    (:from :contract-registry/Contract)
-    (:to :contract-registry/Person)
-    (:foreign-key :contract-registry/entityId))
+  (relation :itonami-contracts/contractInvolvesOrganization
+    (:from :itonami-contracts/Contract)
+    (:to :itonami-contracts/Organization)
+    (:foreign-key :itonami-contracts/entityId))
 
-  (relation :contract-registry/contractContainsClause
-    (:from :contract-registry/Contract)
-    (:to :contract-registry/ContractClause)
-    (:foreign-key :contract-registry/entityId))
+  (relation :itonami-contracts/contractInvolvesPerson
+    (:from :itonami-contracts/Contract)
+    (:to :itonami-contracts/Person)
+    (:foreign-key :itonami-contracts/entityId))
 
-  (relation :contract-registry/socialContractRatifiedByOrganization
-    (:from :contract-registry/SocialContract)
-    (:to :contract-registry/Organization)
-    (:foreign-key :contract-registry/entityId))
+  (relation :itonami-contracts/socialContractRatifiedByOrganization
+    (:from :itonami-contracts/SocialContract)
+    (:to :itonami-contracts/Organization)
+    (:foreign-key :itonami-contracts/entityId))
 
-  (relation :contract-registry/contractHasValidation
-    (:from :contract-registry/Contract)
-    (:to :contract-registry/ContractValidation)
-    (:foreign-key :contract-registry/entityId))
+  (relation :itonami-contracts/contractValidatedBy
+    (:from :itonami-contracts/Contract)
+    (:to :itonami-contracts/ContractValidation)
+    (:foreign-key :itonami-contracts/entityId))
 
-  (action :contract-registry/register-organization
-    (:target :contract-registry/Organization)
+  (cross-relation :itonami-contracts/itonamiContractsToRepositoryAnchor
+    (:from :itonami-contracts/Contract)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-contracts/repositoryAnchorId))
+
+  (cross-relation :itonami-contracts/itonamiContractsToCanonicalParent
+    (:from :itonami-contracts/Contract)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-contracts/canonicalTargetId))
+
+  (action :itonami-contracts/register-organization
+    (:target :itonami-contracts/Organization)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create or update an organization record in the contract registry with legal entity details."))
+    (:meaning "Registers a new organization entity into the ontology with identity verification status."))
 
-  (action :contract-registry/execute-contract
-    (:target :contract-registry/Contract)
+  (action :itonami-contracts/execute-contract
+    (:target :itonami-contracts/Contract)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record the execution of a contract by linking participating organizations and persons and setting the execution date."))
+    (:meaning "Transitions a contract artifact from VALIDATE_ONLY to VALIDATE_AND_EXECUTE mode, gated by the validation digest."))
 
-  (action :contract-registry/validate-contract-artifact
-    (:target :contract-registry/ContractValidation)
+  (action :itonami-contracts/extract-contract-clause
+    (:target :itonami-contracts/ContractClause)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run the Kotoba corpus validator against a contract and produce a validation record."))
+    (:meaning "Extracts an individual clause from a parent contract and links it to the contract ontology."))
 
-  (action :contract-registry/ratify-social-contract
-    (:target :contract-registry/SocialContract)
+  (action :itonami-contracts/ratify-social-contract
+    (:target :itonami-contracts/SocialContract)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record formal ratification of a social contract document by linking the ratifying organization."))
+    (:meaning "Marks a social contract as formally ratified and records the ratification timestamp."))
 
-  (action :contract-registry/extract-contract-clause
-    (:target :contract-registry/ContractClause)
+  (action :itonami-contracts/validate-contract-artifact
+    (:target :itonami-contracts/ContractValidation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Extract an individual clause from a contract document and link it to the parent contract."))
+    (:meaning "Runs a Kotoba S-form validation against a contract artifact and produces a validation record."))
 
 )

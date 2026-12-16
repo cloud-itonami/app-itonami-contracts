@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-contracts-v1",
   "ontologyApiName": "cloudItonamiAppItonamiContracts",
-  "ontologySha256": "9131389301fbdd60eac17112267bc9a25a57acb0041277da7ef4406ed312bbaa",
-  "ontologyMetadataSha256": "241cc5fe71e31023ecb57448b5e5f8c4fcc7d3bf50bf1faa9f46c7c77c58acea",
-  "sdkTreeSha256": "fa632f2121aadb4fd7476f6c35a39e31570ae2ece20cc35eea02846ef14d283e",
-  "fileCount": 19,
+  "ontologySha256": "7c8b304d7a1552b5f0ec89ee911ce1c168861050e3f1d399c85b193cad9b28e7",
+  "ontologyMetadataSha256": "5c7b9389da7b657113556bf8dcbe80532fe12c70de38adc8ea1c66f4a6d9700f",
+  "sdkTreeSha256": "499fcbb50e2c79ce4b7f1d159cf1960a6226334d9ea3669f94c344ca462d8006",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "89cc1f34ea6b5a96bcbeeb1c8922357e3a3efddb9447ed463fe94b42f34f332b"
+      "sha256": "3f5de4b02ab53301bcd320929c1c11d7f5120f6862dd13ecdd11b4e9b1c72da5"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "e6a9cf1e3501d831c5d2d51ecadd12213779e9048f3fe38174464b0294ed95ba"
+      "sha256": "c2a0bda1502738eccc885c2e5d80331813725ca4b9964eeef5b6796a9aa52653"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/executeContract.ts",
-      "sha256": "1543e467346d3930e204c3ac0e7df8ec89a24cdacfab2b6fb9637426244c40d6"
+      "sha256": "104cf2590f69e5c5299aff1e9e4716d3a6aaa73a152c332633eca7f48512687e"
     },
     {
       "path": "sdk/ontology/actions/extractContractClause.ts",
-      "sha256": "899e369e16ba560655c958c728e05b1ec3f8f64c5d6ecb2e66cf6510382bfe01"
+      "sha256": "795325e5fe49710a9bd92a1d7d9ea6b24f869992b92d5cc919dbb826b049587a"
     },
     {
       "path": "sdk/ontology/actions/ratifySocialContract.ts",
-      "sha256": "352dd1c9bde78ce0d64f87a0973d85aeb93f3d688a08d5108ee3850a9c831fb5"
+      "sha256": "9e6facf2756b07c99825970e94dd414e79ef2cb757a0bc32e05ba4bd55f1d67c"
     },
     {
       "path": "sdk/ontology/actions/registerOrganization.ts",
-      "sha256": "dd36fe6a53cf9d5081ec7be921298f476ee012907b1dfb8866348ef970302a78"
+      "sha256": "79b8d874664304b39679cf7b43446f1718e316e3b56e78eea2623e78e0840f47"
     },
     {
       "path": "sdk/ontology/actions/validateContractArtifact.ts",
-      "sha256": "dccaaee5794ac0218f67ca9dba6e326b6dd1e9f3976daa4bbec343f5bc7ebbcf"
+      "sha256": "bf32b34e545a5abcff789b45d1a3f99d8e9418cc3e89426bbed8372eb8d90f68"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "97cc765dea64bebd6d070bcb4c962d0e6b2ab1faa27d9fcc9cc0fc2ca90b3da8"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "cd58d7b0697b639f3cc5802eadbb525a0ea15d9d3982305b15faeb4e5154b388"
+      "sha256": "6c47e27d2b9462470c348406df8485556d9aeb2425a7a9d98ce650347fdea0d1"
     },
     {
       "path": "sdk/ontology/objects/Contract.ts",
-      "sha256": "d47ff7c20abe41f03956980564154a1466645704d7e824fc9b2e45d4806658c6"
+      "sha256": "07c565267f18f092c8765abc7f02d1ddf0c39b67f972a50f001158f958ee0fad"
     },
     {
       "path": "sdk/ontology/objects/ContractClause.ts",
-      "sha256": "00bebdaa3a9f6f0bf80d859b1940dadc75130cf719f4b423f6b31ac201e726fc"
+      "sha256": "9e776f3b3fea5e755e2d9bc626c6248b7031a37dff627712ca20e0330cd65849"
     },
     {
       "path": "sdk/ontology/objects/ContractValidation.ts",
-      "sha256": "74b36787ba73e254cd6032b0dca0c537685dbe2f7ca777d1ea4abe04e94dc42e"
+      "sha256": "9139522ab2672f7a4ab605f887af643e1bf26c2779de050631ab7ccc4eee8c5d"
     },
     {
       "path": "sdk/ontology/objects/Organization.ts",
-      "sha256": "e575bd8414c925b07675187816a1a2f35b5c79c7e6a9b498144cd4f9ca3bda96"
+      "sha256": "1031c13937374e8968d80c7b6d4edbca9cc54f914e0452bc2265401e0d790117"
     },
     {
       "path": "sdk/ontology/objects/Person.ts",
-      "sha256": "9552a8372f79ba4357bd27bc7c2a9971ec9708d613d55a833b274197e238aec6"
+      "sha256": "d954e42bf86cc871f51693094c6ca40339141d384d6bece35fa85e89f8e75b02"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "5af70d4b705b9a7e4f7f82b23d125d32f24c38689f9b835268c92ce800aeac9d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0362aedead76a1769890f1305285f7bdb46f557900918ef264240256a7a92b89"
     },
     {
       "path": "sdk/ontology/objects/SocialContract.ts",
-      "sha256": "affdf9806d0adcc0e23d0a4c2f8e35fe308e99e2c1108052ac720fd212eacc9b"
+      "sha256": "21cd26781274d54073a8feb94337ca96923210c4f907981265dc79b5068f7b9c"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerOrganization {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    countryCode: {
-      displayName: 'CountryCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,14 +47,20 @@ export namespace registerOrganization {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isVerified: {
+      displayName: 'IsVerified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    legalName: {
-      displayName: 'LegalName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    organizationName: {
+      displayName: 'OrganizationName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -68,8 +74,14 @@ export namespace registerOrganization {
     registrationDate: {
       displayName: 'RegistrationDate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,10 @@ export namespace registerOrganization {
   };
 
   /**
-   * Create or update an organization record in the contract registry with legal entity details.
+   * Registers a new organization entity into the ontology with identity verification status.
    */
   export interface Params {
-    readonly countryCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +113,17 @@ export namespace registerOrganization {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly legalName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly organizationName: ActionParam.PrimitiveType<'string'>;
 
     readonly organizationType: ActionParam.PrimitiveType<'string'>;
 
-    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly registrationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerOrganization {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update an organization record in the contract registry with legal entity details.
+     * Registers a new organization entity into the ontology with identity verification status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerOrganization.Params,
@@ -132,29 +148,31 @@ export namespace registerOrganization {
 }
 
 /**
- * Create or update an organization record in the contract registry with legal entity details.
+ * Registers a new organization entity into the ontology with identity verification status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} countryCode
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} legalName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} organizationName
  * @param {ActionParam.PrimitiveType<"string">} organizationType
- * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerOrganization extends ActionDefinition<registerOrganization.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerOrganization';
-    description: 'Create or update an organization record in the contract registry with legal entity details.';
+    description: 'Registers a new organization entity into the ontology with identity verification status.';
     displayName: 'Register Organization';
     modifiedEntities: {
       Organization: {

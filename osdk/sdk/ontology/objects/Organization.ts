@@ -18,16 +18,18 @@ import type {
 
 export namespace Organization {
   export type PropertyKeys =
-    | 'countryCode'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'legalName'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'organizationName'
     | 'organizationType'
     | 'registrationDate'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -40,9 +42,9 @@ export namespace Organization {
     /**
      *   property status: active
      *
-     *   display name: 'CountryCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly countryCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +78,21 @@ export namespace Organization {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsVerified'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LegalName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly legalName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrganizationName'
+     */
+    readonly organizationName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +105,12 @@ export namespace Organization {
      *   display name: 'RegistrationDate'
      */
     readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +153,7 @@ export interface Organization extends $ObjectTypeDefinition {
     strictProps: Organization.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Organization';
-    description: 'A legal entity such as a corporation, government body, or nonprofit that participates in contractual relationships.';
+    description: 'A registered entity such as a corporation, government body, or non-profit organization.';
     displayName: 'Organization';
     icon: {
       type: 'blueprint';
@@ -148,10 +162,10 @@ export interface Organization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ratifiedSocialContracts: $ObjectMetadata.Link<SocialContract, false>;
@@ -164,9 +178,9 @@ export interface Organization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CountryCode'
+       *   display name: 'CanonicalTargetId'
        */
-      countryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +214,21 @@ export interface Organization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsVerified'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LegalName'
+       *   display name: 'OntologyVerificationState'
        */
-      legalName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrganizationName'
+       */
+      organizationName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +241,12 @@ export interface Organization extends $ObjectTypeDefinition {
        *   display name: 'RegistrationDate'
        */
       registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
